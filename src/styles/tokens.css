@@ -1,0 +1,78 @@
+/*
+ * Design tokens: the only place colours, type, spacing and motion are defined.
+ * Components read these custom properties and never hard-code values.
+ *
+ * Each colour is declared once for both themes with light-dark(). The active
+ * theme follows prefers-color-scheme, and the header toggle pins it by setting
+ * data-theme on <html>, which only changes color-scheme.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --color-bg: light-dark(#f7f4ec, #1a1916);
+  --color-surface: light-dark(#efebe0, #23221e);
+  --color-text: light-dark(#1c1b18, #e9e5da);
+  --color-muted: light-dark(#595650, #a9a496);
+  --color-rule: light-dark(#d6d0c2, #3b3933);
+  --color-rule-strong: light-dark(#a59f90, #5c5951);
+  --color-accent: light-dark(#2f5d50, #8fc1b0);
+  --color-accent-hover: light-dark(#1f4238, #b5dccf);
+  --color-on-accent: light-dark(#f7f4ec, #1a1916);
+  --color-focus: var(--color-accent);
+
+  /* Type families: two, self-hosted. The "Fallback" faces are metric-matched
+     local fonts (see fonts.css) so the swap does not move the layout. */
+  --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', 'Courier New', monospace;
+
+  /* Type scale */
+  --text-body: 1.125rem; /* 18px */
+  --text-small: 0.875rem; /* mono labels, nav, metadata */
+  --text-tiny: 0.8125rem;
+  --text-h1: clamp(2rem, 1.6rem + 1.8vw, 2.625rem);
+  --text-h2: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  --text-h3: 1.25rem;
+  --text-number: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --weight-mono-strong: 500;
+  --tracking-label: 0.04em;
+
+  /* Layout */
+  --column: 760px; /* page column: diagrams, tables and screenshots span it */
+  --measure: 68ch; /* running text */
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Lines */
+  --rule: 1px solid var(--color-rule);
+  --rule-strong: 1px solid var(--color-rule-strong);
+  --radius: 2px;
+
+  /* Motion: hover and focus only */
+  --duration: 120ms;
+  --ease: ease-out;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

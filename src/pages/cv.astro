@@ -1,0 +1,282 @@
+---
+/**
+ * The CV, rendered from src/data/cv.ts. The same page is the PDF: the print
+ * styles below turn it into a two-page document via the browser's
+ * "Save as PDF", which the Download PDF button opens.
+ */
+import { cv } from '../data/cv';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/** "https://github.com/x" → "github.com/x": readable on screen and on paper. */
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const siteUrl = Astro.site ? bare(Astro.site.href) : undefined;
+
+const contact = [
+  { href: `mailto:${site.email}`, text: site.email },
+  { href: site.github, text: bare(site.github) },
+  { href: site.linkedin, text: bare(site.linkedin) },
+  ...(siteUrl ? [{ href: `https://${siteUrl}`, text: siteUrl }] : []),
+];
+---
+
+<BaseLayout title="CV" description={`CV of ${site.name}. ${cv.headline}`}>
+  <article class="cv">
+    <header class="cv-header">
+      <div class="cv-title">
+        <h1>{site.name}</h1>
+        <button type="button" class="button no-print" data-print hidden>Download PDF</button>
+      </div>
+      <p class="headline">{cv.headline}</p>
+      <ul class="contact label" aria-label="Contact">
+        <li>{cv.location}</li>
+        {
+          contact.map(({ href, text }) => (
+            <li>
+              <a href={href}>{text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <section aria-labelledby="cv-summary">
+      <h2 id="cv-summary" class="label">Summary</h2>
+      <p class="summary">{cv.summary}</p>
+    </section>
+
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience" class="label">Experience</h2>
+      {
+        cv.experience.map((role) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3>
+                {role.title}, {role.organisation}
+              </h3>
+              <p class="label muted">
+                {role.start}–{role.end ?? 'Present'}
+                {role.location && ` · ${role.location}`}
+              </p>
+            </div>
+            <ul>
+              {role.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="cv-education">
+      <h2 id="cv-education" class="label">Education</h2>
+      {
+        cv.education.map((entry) => (
+          <div class="entry entry-head">
+            <h3>
+              {entry.qualification}, {entry.institution}
+            </h3>
+            <p class="label muted">{entry.start ? `${entry.start}–${entry.end}` : entry.end}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="cv-skills">
+      <h2 id="cv-skills" class="label">Skills</h2>
+      <dl class="skills">
+        {
+          cv.skills.map(({ group, items }) => (
+            <div>
+              <dt class="label">{group}</dt>
+              <dd>{items.join(', ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const button = document.querySelector('[data-print]');
+    button.addEventListener('click', () => window.print());
+    button.hidden = false;
+  })();
+</script>
+
+<style>
+  .cv-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .cv-title .button[hidden] {
+    display: none;
+  }
+
+  .headline {
+    margin-top: var(--space-2);
+    font-size: 1.25rem;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin-top: var(--space-3);
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+  }
+
+  section {
+    margin-top: var(--space-7);
+    padding-top: var(--space-3);
+    border-top: var(--rule);
+  }
+
+  section > h2 {
+    color: var(--color-muted);
+  }
+
+  .summary {
+    max-width: var(--measure);
+    margin-top: var(--space-3);
+  }
+
+  .entry {
+    margin-top: var(--space-5);
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-4);
+  }
+
+  .entry h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-body);
+  }
+
+  .entry ul {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+    padding-left: 1.25em;
+  }
+
+  .entry li + li {
+    margin-top: var(--space-1);
+  }
+
+  .skills > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: var(--space-1) var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .skills dt {
+    padding-top: 0.2em;
+    color: var(--color-muted);
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  @media (max-width: 36rem) {
+    .skills > div {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Print: what "Save as PDF" produces ---------- */
+  @media print {
+    @page {
+      margin: 14mm 16mm;
+    }
+
+    :global(main) {
+      padding: 0;
+      max-width: none;
+    }
+
+    .cv {
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    h1 {
+      font-size: 22pt;
+    }
+
+    .headline {
+      margin-top: 2pt;
+      font-size: 12pt;
+    }
+
+    .contact {
+      margin-top: 4pt;
+      font-size: 8.5pt;
+      color: #333;
+    }
+
+    section {
+      margin-top: 12pt;
+      padding-top: 4pt;
+      border-top: 0.5pt solid #999;
+    }
+
+    section > h2 {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #333;
+    }
+
+    .entry {
+      margin-top: 7pt;
+      break-inside: avoid;
+    }
+
+    .entry h3 {
+      font-size: 10.5pt;
+      line-height: 1.3;
+    }
+
+    .entry .label,
+    .skills dt {
+      font-size: 8.5pt;
+      color: #333;
+    }
+
+    .entry ul {
+      max-width: none;
+      margin-top: 2pt;
+    }
+
+    .entry li + li {
+      margin-top: 1pt;
+    }
+
+    .summary {
+      max-width: none;
+      margin-top: 4pt;
+    }
+
+    .skills > div {
+      grid-template-columns: 9rem 1fr;
+      margin-top: 3pt;
+    }
+  }
+</style>

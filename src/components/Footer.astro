@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer column label no-print">
+  <p>© {year} {site.name}</p>
+  <ul>
+    <li><a href={`mailto:${site.email}`}>Email</a></li>
+    <li><a href="/rss.xml">RSS</a></li>
+    <li><a href="https://github.com/jafuli/portfolio-itamar-">Source</a></li>
+  </ul>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-9);
+    padding-block: var(--space-5) var(--space-6);
+    color: var(--color-muted);
+  }
+
+  /* The rule spans the text column, not the padded box. */
+  .site-footer::before {
+    content: '';
+    flex-basis: 100%;
+    border-top: var(--rule);
+    margin-bottom: var(--space-3);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+/**
+ * Three key numbers in a row. Rendered as a description list so a screen
+ * reader hears "label: value"; CSS puts the value on top visually.
+ */
+interface Props {
+  numbers: { value: string; label: string }[];
+}
+
+const { numbers } = Astro.props;
+---
+
+<dl class="numbers">
+  {
+    numbers.map(({ value, label }) => (
+      <div>
+        <dt class="label muted">{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-block: var(--rule);
+  }
+
+  .numbers > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .numbers > div:first-child {
+    padding-left: 0;
+  }
+
+  .numbers > div + div {
+    border-left: var(--rule);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-number);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dt {
+    font-size: var(--text-tiny);
+  }
+
+  /* Below ~480px three columns are too narrow for a label: stack them. */
+  @media (max-width: 30rem) {
+    .numbers {
+      grid-template-columns: 1fr;
+    }
+
+    .numbers > div {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-inline: 0;
+    }
+
+    .numbers > div + div {
+      border-left: 0;
+      border-top: var(--rule);
+    }
+  }
+</style>

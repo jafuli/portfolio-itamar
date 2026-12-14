@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Figure from '../../components/Figure.astro';
+import ProjectOverview from '../../components/ProjectOverview.astro';
+import TradeoffTable from '../../components/TradeoffTable.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, type Project } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, screenshot, diagram, tradeoffs } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary} image={screenshot.src} type="article">
+  <article>
+    <header>
+      <p class="label"><a href="/projects/">Projects</a></p>
+      <ProjectOverview project={project} headingLevel="h1" />
+    </header>
+
+    {
+      diagram && (
+        <section class="section" aria-labelledby="diagram-title">
+          <h2 id="diagram-title">How it works</h2>
+          <Figure figure={diagram} />
+        </section>
+      )
+    }
+
+    <div class="section">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    {
+      tradeoffs.length > 0 && (
+        <section class="section" aria-labelledby="tradeoffs-title">
+          <h2 id="tradeoffs-title">Trade-offs</h2>
+          <TradeoffTable rows={tradeoffs} id="tradeoffs-caption" />
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  header > * + * {
+    margin-top: var(--space-3);
+  }
+
+  /* The body's first heading already sits under the section rule. */
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/format';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Writing" description="Notes on engineering decisions and what they cost.">
+  <h1>Writing</h1>
+  {
+    posts.length === 0 ? (
+      <p class="empty muted">Nothing published yet.</p>
+    ) : (
+      <ol class="post-list">
+        {posts.map((post) => (
+          <li>
+            <time class="label muted" datetime={isoDate(post.data.date)}>
+              {formatDate(post.data.date)}
+            </time>
+            <div>
+              <h2>
+                <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+                {post.data.draft && <span class="label draft"> Draft</span>}
+              </h2>
+              <p>{post.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <p class="label feed"><a href="/rss.xml">RSS feed</a></p>
+</BaseLayout>
+
+<style>
+  .post-list,
+  .empty {
+    margin-top: var(--space-6);
+  }
+
+  .post-list {
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-5);
+    border-bottom: var(--rule);
+  }
+
+  time {
+    padding-top: 0.2em;
+  }
+
+  h2 {
+    font-size: var(--text-h3);
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  p {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+  }
+
+  .draft {
+    color: var(--color-accent);
+  }
+
+  .feed {
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 36rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

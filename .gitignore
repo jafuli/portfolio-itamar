@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+.vercel/
+
+# dependencies
+node_modules/
+
+# test output
+test-results/
+playwright-report/
+
+# logs and environment
+npm-debug.log*
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/

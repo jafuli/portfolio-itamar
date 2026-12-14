@@ -1,0 +1,62 @@
+---
+/**
+ * Light/dark toggle. Without JS the button stays hidden and the theme follows
+ * the OS. The choice is applied before first paint by the script in
+ * BaseLayout's <head>; this script only wires up the button.
+ */
+---
+
+<button type="button" class="theme-toggle label" data-theme-toggle aria-pressed="false" hidden>
+  Dark<span class="visually-hidden"> theme</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const button = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light')) === 'dark';
+    const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+
+    button.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {}
+      sync();
+    });
+    systemDark.addEventListener('change', sync);
+    sync();
+    button.hidden = false;
+  })();
+</script>
+
+<style>
+  .theme-toggle {
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      color var(--duration) var(--ease),
+      border-color var(--duration) var(--ease);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .theme-toggle[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
+  }
+</style>

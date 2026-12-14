@@ -1,0 +1,85 @@
+---
+/**
+ * Decisions and what they beat. On narrow screens the table scrolls inside
+ * its own region (keyboard-focusable, labelled) instead of widening the page.
+ */
+interface Props {
+  rows: { decision: string; chose: string; over: string; because: string }[];
+  id: string;
+  caption?: string;
+}
+
+const { rows, id, caption = 'Decisions, what each beat, and why' } = Astro.props;
+---
+
+<div class="table-scroll" role="region" aria-labelledby={id} tabindex="0">
+  <table>
+    <caption id={id} class="label muted">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Decision</th>
+        <th scope="col">Chose</th>
+        <th scope="col">Over</th>
+        <th scope="col">Because</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.decision}</th>
+            <td>{row.chose}</td>
+            <td>{row.over}</td>
+            <td>{row.because}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  caption {
+    padding-bottom: var(--space-2);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-bottom: var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-tiny);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-label);
+    color: var(--color-muted);
+  }
+
+  tbody th {
+    font-weight: var(--weight-strong);
+  }
+
+  td:last-child {
+    width: 40%;
+  }
+</style>

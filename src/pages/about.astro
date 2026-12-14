@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description={`About ${site.name}.`}>
+  <article>
+    <h1>About</h1>
+    <div class="prose body">
+      <p>{'{{ABOUT_PARAGRAPH_1}}'}</p>
+      <p>{'{{ABOUT_PARAGRAPH_2}}'}</p>
+      <h2>Contact</h2>
+      <p>
+        The fastest way to reach me is <a href={`mailto:${site.email}`}>{site.email}</a>. I am also
+        on <a href={site.github}>GitHub</a> and <a href={site.linkedin}>LinkedIn</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .body {
+    margin-top: var(--space-6);
+  }
+</style>

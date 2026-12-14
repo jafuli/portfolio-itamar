@@ -1,0 +1,43 @@
+---
+/**
+ * An image in the text column with its caption. Alt text is required by type
+ * here and by schema in content collections.
+ */
+import { Image } from 'astro:assets';
+import type { Figure } from '../data/types';
+
+interface Props {
+  figure: Figure;
+  /** Set on the image most likely to be the largest paint above the fold. */
+  priority?: boolean;
+}
+
+const { figure, priority = false } = Astro.props;
+---
+
+<figure class="figure">
+  <Image
+    src={figure.src}
+    alt={figure.alt}
+    widths={[400, 760, 1520]}
+    sizes="(min-width: 820px) 760px, calc(100vw - 2.5rem)"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+  {figure.caption && <figcaption class="label muted">{figure.caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    width: 100%;
+  }
+
+  .figure :global(img) {
+    width: 100%;
+    border: var(--rule);
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+  }
+</style>

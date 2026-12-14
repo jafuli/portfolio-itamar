@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Projects, each with a short case study.">
+  <h1>Projects</h1>
+  <ul class="project-list">
+    {
+      projects.map((project) => (
+        <li>
+          <h2>
+            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          </h2>
+          <p>{project.data.summary}</p>
+          <p class="label muted">
+            {project.data.timeline} · {project.data.stack.join(', ')}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .project-list {
+    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  li {
+    padding-block: var(--space-5);
+    border-bottom: var(--rule);
+  }
+
+  li > * + * {
+    margin-top: var(--space-2);
+  }
+
+  h2 {
+    font-size: var(--text-h3);
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  p {
+    max-width: var(--measure);
+  }
+</style>
