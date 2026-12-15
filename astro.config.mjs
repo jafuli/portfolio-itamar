@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // The one place the public URL lives. Change it here when a custom domain arrives:
   // canonical links, Open Graph URLs, the sitemap and the RSS feed all derive from it.
-  site: 'https://itamar-badash.vercel.app',
+  site: 'https://portfolio-itamar.vercel.app',
   output: 'static',
   integrations: [mdx(), sitemap()],
   // The whole stylesheet is a few KB; inlining it removes the only render-blocking request.
