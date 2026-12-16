@@ -28,7 +28,7 @@ Personal portfolio: a static Astro site (strict TypeScript, plain CSS, no UI fra
 - **`src/lib/content.ts` is the only module that queries collections.** It owns the draft rule (`draft: true` shows in dev and never ships), the sort orders, and the "exactly one `featured: true` project" check. Pages call it and never call `getCollection` themselves.
 - **One component, two places:** `ProjectOverview.astro` renders the 30-second block of a project (title, summary, meta line, buttons, `NumberStrip`, screenshot). It is the featured block on the home page (`h3`, links on to the case study) and the top of `/projects/[slug]` (`h1`), so the two can't drift apart. The case study adds the diagram, the Markdown body and `TradeoffTable` from frontmatter.
 - **Single sources of data:**
-  - `src/data/site.ts`: name, one-liner, contact links, the home Experience diagram.
+  - `src/data/site.ts`: name, one-liner, intro, contact links.
   - `src/data/cv.ts`: renders `/cv` *and* the home page Experience block (the first three roles).
   - `astro.config.mjs` `site`: the only place the public URL lives. Canonical, Open Graph, sitemap, RSS and the CV contact line all derive from it.
 - **Images** live in `src/assets/` and are referenced by relative path, so they go through `astro:assets`. Every image needs alt text: the schema enforces it for content and the `Figure` type for `src/data`. Use `priority` only on the likely LCP image.

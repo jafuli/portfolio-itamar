@@ -36,29 +36,68 @@ export interface CV {
 }
 
 export const cv: CV = {
-  headline: '{{CV_HEADLINE}}',
-  location: '{{LOCATION}}',
-  summary: '{{CV_SUMMARY}}',
+  headline: 'Senior Front End Developer',
+  location: 'Tel Aviv, Israel',
+  summary:
+    'Versatile developer with 6+ years of experience building scalable web applications across the full stack. Strong cross-functional collaboration, clear communication, ownership, and a focus on shipping quality products.',
   experience: [
     {
-      organisation: '{{ORGANISATION}}',
-      title: '{{TITLE}}',
-      start: '{{START}}',
-      highlights: ['{{HIGHLIGHT}}', '{{HIGHLIGHT}}'],
+      organisation: 'Elastic',
+      title: 'Senior Front End Developer',
+      start: '2023',
+      end: '2026',
+      highlights: [
+        'Led the end-to-end migration of the core product from Angular to React: architecture, choice of tech stack, UX/UI decisions, testing strategy and production rollout.',
+        'Worked with product, design and backend on cross-team projects, from design to production, including code reviews, architecture discussions and shared API definitions.',
+        'Worked extensively with the EUI design library and Elastic Charts, and designed complex custom components where EUI fell short.',
+        'Code quality: strict TypeScript, unit and integration testing, TDD, and E2E testing with Synthetics.',
+        'Tech: React, Angular, Zustand, LaunchDarkly feature gating, RBAC, EBT, APM-RUM, Synthetics.',
+      ],
     },
     {
-      organisation: '{{ORGANISATION}}',
-      title: '{{TITLE}}',
-      start: '{{START}}',
-      end: '{{END}}',
-      highlights: ['{{HIGHLIGHT}}', '{{HIGHLIGHT}}'],
+      organisation: 'Opster (acquired by Elastic in 2023)',
+      title: 'Front End Developer',
+      start: '2021',
+      end: '2023',
+      highlights: [
+        "Built and owned Opster's OpenSearch & Elasticsearch observability dashboards and tools end to end, from scratch.",
+        'Shipped major releases on schedule with product, design and backend.',
+        'Tech: Angular, NgRx, Highcharts, PrimeNG, Service Workers, EBT, APM-RUM, Synthetics, FullStory.',
+      ],
+    },
+    {
+      organisation: 'Bank Hapoalim',
+      title: 'Junior Java / Fullstack Developer',
+      start: '2020',
+      end: '2021',
+      highlights: [
+        'Contributed to internal client- and server-side microservices used by employees.',
+        'Built Angular front-end modules integrated with secure REST APIs.',
+        'Agile sprints, code reviews, bi-weekly production deployments.',
+      ],
     },
   ],
   education: [
-    { institution: '{{INSTITUTION}}', qualification: '{{QUALIFICATION}}', end: '{{END}}' },
+    {
+      institution: 'John Bryce, Tel Aviv',
+      qualification: 'Java Full Stack Developer Course',
+      start: '2019',
+      end: '2020',
+    },
+    {
+      institution: 'Tel Aviv University',
+      qualification: 'B.Sc. Biology and Life Sciences',
+      start: '2012',
+      end: '2016',
+    },
   ],
   skills: [
-    { group: '{{SKILL_GROUP}}', items: ['{{SKILL}}', '{{SKILL}}'] },
-    { group: '{{SKILL_GROUP}}', items: ['{{SKILL}}', '{{SKILL}}'] },
+    {
+      group: 'Client side',
+      items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    },
+    { group: 'Server side', items: ['Java', 'Spring Boot', 'MySQL', 'MongoDB', 'Microservices'] },
+    { group: 'Tools & AI-assisted', items: ['GitHub', 'Claude Code'] },
+    { group: 'Languages', items: ['Hebrew (native)', 'English (fluent)', 'French (basic)'] },
   ],
 };
