@@ -7,7 +7,6 @@ const pages = [
   { path: '/projects/', name: 'projects' },
   { path: '/projects/stuff-locator/', name: 'case study' },
   { path: '/writing/', name: 'writing' },
-  { path: '/writing/placeholder-post/', name: 'post' },
   { path: '/cv/', name: 'cv' },
   { path: '/about/', name: 'about' },
 ];
@@ -56,6 +55,16 @@ test('drafts are not published', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await page.goto('/writing/');
   await expect(page.getByText('Draft example')).toHaveCount(0);
+});
+
+test('Writing is linked only once a post is published', async ({ page }) => {
+  await page.goto('/writing/');
+  const empty = (await page.getByText('Nothing published yet.').count()) > 0;
+  const writingLink = page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Writing' });
+  await expect(writingLink).toHaveCount(empty ? 0 : 1);
+  await expect(page.locator('footer a[href="/rss.xml"]')).toHaveCount(empty ? 0 : 1);
 });
 
 test('theme toggle switches and remembers the theme', async ({ page }) => {

@@ -40,6 +40,8 @@ Personal portfolio: a static Astro site (strict TypeScript, plain CSS, no UI fra
 
 `tests/smoke.spec.ts` loads every page template in both themes at desktop and 360px. Each page must return 200, have exactly one `h1`, have no horizontal overflow, and pass axe (WCAG 2.2 AA + best-practice). The file also covers the 404, drafts not publishing, the theme toggle, RSS and the sitemap. When you add a page or rename a slug, update its `pages` list. The `drafts are not published` test depends on `src/content/writing/draft-example.md`.
 
+**Writing is hidden until the first post.** `hasWriting()` in `src/lib/content.ts` decides whether the nav, the footer RSS link and feed discovery show Writing, so publishing a post brings it all back with no other change. `/writing/` and `/rss.xml` still build (empty) meanwhile. `src/content/writing/_post-template.md` is a starting point for the first post. When the first post ships, add it to the `pages` list.
+
 ## Working rules (from the owner)
 
 - Small PRs. Each PR description opens with **why this approach and what it beat**. The owner merges every PR. Never merge one yourself.
