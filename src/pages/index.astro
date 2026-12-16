@@ -1,5 +1,4 @@
 ---
-import Figure from '../components/Figure.astro';
 import ProjectOverview from '../components/ProjectOverview.astro';
 import { cv } from '../data/cv';
 import { site } from '../data/site';
@@ -37,7 +36,6 @@ const recentRoles = cv.experience.slice(0, 3);
         ))
       }
     </ol>
-    {site.experienceDiagram && <Figure figure={site.experienceDiagram} />}
     <p class="label"><a href="/cv/">Full CV</a></p>
   </section>
 </BaseLayout>

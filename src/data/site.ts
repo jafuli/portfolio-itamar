@@ -2,9 +2,6 @@
  * Identity and contact details, used by the header, footer, home page, CV and
  * meta tags. The site URL is not here: it lives in astro.config.mjs (`site`).
  */
-import experienceDiagram from '../assets/placeholders/diagram.svg';
-import type { Figure } from './types';
-
 interface Site {
   name: string;
   /** Shown as the home page headline and the default meta description. */
@@ -14,19 +11,14 @@ interface Site {
   email: string;
   github: string;
   linkedin: string;
-  /** The one diagram in the home page's Experience block. */
-  experienceDiagram?: Figure;
 }
 
 export const site: Site = {
   name: 'Itamar Badash',
-  oneLiner: '{{ONE_LINER}}',
-  intro: '{{TWO_SENTENCES_ON_EXPERIENCE}}',
-  email: '{{EMAIL}}',
+  oneLiner: 'I build web apps that are fast, accessible and easy to change.',
+  intro:
+    "I'm a senior front-end developer with 6+ years across the stack. At Elastic I led the core product's migration from Angular to React, from architecture to production rollout.",
+  email: 'itamar.badash@gmail.com',
   github: 'https://github.com/jafuli',
-  linkedin: '{{LINKEDIN_URL}}',
-  experienceDiagram: {
-    src: experienceDiagram,
-    alt: '{{EXPERIENCE_DIAGRAM_ALT}}',
-  },
+  linkedin: 'https://www.linkedin.com/in/itamar-badash',
 };
