@@ -28,6 +28,14 @@ export async function getFeaturedProject(): Promise<Project> {
   return project;
 }
 
+/**
+ * Writing is linked (nav, footer, feed discovery) only once a post is published,
+ * so an empty section never shows. Drafts count in `astro dev`, so it shows there.
+ */
+export async function hasWriting(): Promise<boolean> {
+  return (await getPosts()).length > 0;
+}
+
 /** Published posts, newest first. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('writing', isPublished);
