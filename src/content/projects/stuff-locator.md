@@ -14,8 +14,8 @@ numbers:
   - { value: '3.5 ms', label: 'Per search, in a laptop browser' }
   - { value: '17', label: 'Architecture decision records' }
 screenshot:
-  src: ../../assets/placeholders/screenshot.svg
-  alt: '{{SCREENSHOT_ALT}}'
+  src: ../../assets/stuff-locator/screens.png
+  alt: 'Three phone screens from the demo household. Searching "travel documents" lists Passports first, marked closest and matched on meaning. Adding a Sewing kit, with the place picker building Bedroom › Wardrobe one level at a time. The Activity feed, showing Maya moving the spare car key from Office › Desk to Hallway › Key hook.'
 diagram:
   src: ../../assets/stuff-locator/architecture.svg
   alt: 'Architecture. In the browser: the app, a search worker and a service worker. On Vercel: the Next.js server. In Supabase: Auth, tables with row-level security, write functions and the activity_events log. The app signs in to Auth, reads the tables directly and writes through the functions, which append to the log.'
@@ -60,6 +60,14 @@ tradeoffs:
 - 323 commits and 100 merged PRs, Aug 21 – Dec 14, 2026.
 
 ## Approach
+
+<figure class="clip">
+  <picture>
+    <source srcset="/media/stuff-locator/find-by-meaning-poster.webp" media="(prefers-reduced-motion: reduce)" />
+    <img src="/media/stuff-locator/find-by-meaning.gif" width="390" height="844" loading="lazy" alt="Typing &quot;travel documents&quot; into search. Passports rises to the top, marked closest and matched on meaning, with Birth certificates and Warranty papers below it." />
+  </picture>
+  <figcaption class="label muted">Searching by meaning, in the browser. Plays once.</figcaption>
+</figure>
 
 - **Search by meaning, in the browser.** A small sentence-embedding model (all-MiniLM-L6-v2, 23 MB, downloaded once, then cached) runs in a web worker. Each item is scored by the better of its bare name and its name plus place and notes, because extra text helps some searches and hurts others. The result is fused with letter matching, so typos and exact names still work. It shows a ranked shortlist, never a single answer, and no score threshold. [ADR 0012](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0012-client-side-embedding-search.md)
   - The first architecture draft used an LLM. A spike (Aug 16, before any app code) showed a small embedding model already handles synonyms, so the LLM was dropped.
