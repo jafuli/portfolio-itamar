@@ -15,7 +15,7 @@ numbers:
   - { value: '17', label: 'Architecture decision records' }
 screenshot:
   src: ../../assets/stuff-locator/screens.png
-  alt: 'Three phone screens from the demo household. Searching "travel documents" lists Passports first, marked closest and matched on meaning. Adding a Sewing kit, with the place picker building Bedroom › Wardrobe one level at a time. The Activity feed, showing Maya moving the spare car key from Office › Desk to Hallway › Key hook.'
+  alt: 'Three phone screens from the demo household. Searching "documents for flying abroad" lists Passports first, marked closest and matched on meaning. Adding a Sewing kit, with the place picker building Bedroom › Wardrobe one level at a time. The Activity feed, showing Maya moving the spare car key from Office › Desk to Hallway › Key hook.'
 diagram:
   src: ../../assets/stuff-locator/architecture.svg
   alt: 'Architecture. In the browser: the app, a search worker and a service worker. On Vercel: the Next.js server. In Supabase: Auth, tables with row-level security, write functions and the activity_events log. The app signs in to Auth, reads the tables directly and writes through the functions, which append to the log.'
@@ -64,7 +64,7 @@ tradeoffs:
 <figure class="clip">
   <picture>
     <source srcset="/media/stuff-locator/find-by-meaning-poster.webp" media="(prefers-reduced-motion: reduce)" />
-    <img src="/media/stuff-locator/find-by-meaning.gif" width="390" height="844" loading="lazy" alt="Typing &quot;travel documents&quot; into search. Passports rises to the top, marked closest and matched on meaning, with Birth certificates and Warranty papers below it." />
+    <img src="/media/stuff-locator/find-by-meaning.gif" width="390" height="844" loading="lazy" alt="Typing &quot;documents for flying abroad&quot; into search. Passports rises to the top, marked closest and matched on meaning, with Birth certificates and Warranty papers below it." />
   </picture>
   <figcaption class="label muted">Searching by meaning, in the browser. Plays once.</figcaption>
 </figure>
