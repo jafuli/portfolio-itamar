@@ -1,11 +1,9 @@
 ---
 import { site } from '../data/site';
-import { hasWriting } from '../lib/content';
 import ThemeToggle from './ThemeToggle.astro';
 
 const nav = [
   { href: '/projects/', label: 'Projects' },
-  ...((await hasWriting()) ? [{ href: '/writing/', label: 'Writing' }] : []),
   { href: '/cv/', label: 'CV' },
   { href: '/about/', label: 'About' },
 ];

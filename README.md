@@ -17,9 +17,8 @@ First test run on a new machine: `npx playwright install chromium`.
 
 ```
 astro.config.mjs          site URL (the only place it is set)
-src/content.config.ts     Zod schemas for projects and writing
-src/content/projects/     one .md/.mdx file per project
-src/content/writing/      one .md/.mdx file per post (draft: true = not published)
+src/content.config.ts     Zod schema for projects
+src/content/projects/     one .md/.mdx file per project (draft: true = not published)
 src/data/site.ts          name, one-liner, contact links
 src/data/cv.ts            the CV: renders /cv and the home Experience block
 src/styles/tokens.css     every colour, size, space and duration

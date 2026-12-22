@@ -1,5 +1,5 @@
 /**
- * Content schemas. Every project and post is one Markdown/MDX file, validated
+ * Content schemas. Every project is one Markdown/MDX file, validated
  * here at build time: a missing field, a bad URL or an image without alt text
  * fails `npm run build` with the file name and the field.
  */
@@ -63,17 +63,4 @@ const projects = defineCollection({
   },
 });
 
-const writing = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/writing' }),
-  schema: z.object({
-    title: z.string(),
-    /** Used for the list, RSS and Open Graph. */
-    description: z.string(),
-    date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    /** Drafts render in `astro dev` and are left out of production builds. */
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { projects, writing };
+export const collections = { projects };
