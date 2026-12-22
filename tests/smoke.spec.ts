@@ -6,7 +6,6 @@ const pages = [
   { path: '/', name: 'home' },
   { path: '/projects/', name: 'projects' },
   { path: '/projects/stuff-locator/', name: 'case study' },
-  { path: '/writing/', name: 'writing' },
   { path: '/cv/', name: 'cv' },
   { path: '/about/', name: 'about' },
 ];
@@ -51,20 +50,10 @@ test('unknown paths get the styled 404 page', async ({ page }) => {
 });
 
 test('drafts are not published', async ({ page }) => {
-  const response = await page.goto('/writing/draft-example/');
+  const response = await page.goto('/projects/draft-example/');
   expect(response?.status()).toBe(404);
-  await page.goto('/writing/');
+  await page.goto('/projects/');
   await expect(page.getByText('Draft example')).toHaveCount(0);
-});
-
-test('Writing is linked only once a post is published', async ({ page }) => {
-  await page.goto('/writing/');
-  const empty = (await page.getByText('Nothing published yet.').count()) > 0;
-  const writingLink = page
-    .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'Writing' });
-  await expect(writingLink).toHaveCount(empty ? 0 : 1);
-  await expect(page.locator('footer a[href="/rss.xml"]')).toHaveCount(empty ? 0 : 1);
 });
 
 test('theme toggle switches and remembers the theme', async ({ page }) => {
@@ -79,10 +68,7 @@ test('theme toggle switches and remembers the theme', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('feeds and sitemap are generated', async ({ request }) => {
-  const rss = await request.get('/rss.xml');
-  expect(rss.ok()).toBe(true);
-  expect(await rss.text()).toContain('<rss');
+test('sitemap is generated', async ({ request }) => {
   const sitemap = await request.get('/sitemap-index.xml');
   expect(sitemap.ok()).toBe(true);
 });

@@ -1,22 +1,13 @@
 ---
 import { site } from '../data/site';
-import { hasWriting } from '../lib/content';
 
 const year = new Date().getFullYear();
-const showFeed = await hasWriting();
 ---
 
 <footer class="site-footer column label no-print">
   <p>© {year} {site.name}</p>
   <ul>
     <li><a href={`mailto:${site.email}`}>Email</a></li>
-    {
-      showFeed && (
-        <li>
-          <a href="/rss.xml">RSS</a>
-        </li>
-      )
-    }
     <li><a href="https://github.com/jafuli/portfolio-itamar">Source</a></li>
   </ul>
 </footer>

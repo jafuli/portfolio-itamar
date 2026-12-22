@@ -1,8 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { hasWriting } from '../lib/content';
-
-const showWriting = await hasWriting();
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist.">
@@ -10,14 +7,8 @@ const showWriting = await hasWriting();
   <h1>Page not found</h1>
   <div class="prose body">
     <p>
-      The page you asked for is not here. It may have moved, or the link may have a typo.
-      {' '}Try the <a href="/">home page</a>{showWriting ? ', ' : ' or '}the{' '}
-      <a href="/projects/">projects</a>
-      {showWriting && (
-        <>
-          {' '}or the <a href="/writing/">writing</a>
-        </>
-      )}.
+      The page you asked for is not here. It may have moved, or the link may have a typo. Try the
+      <a href="/">home page</a> or the <a href="/projects/">projects</a>.
     </p>
   </div>
 </BaseLayout>

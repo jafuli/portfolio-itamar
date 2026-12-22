@@ -1,13 +1,12 @@
 /**
  * The only module that queries content collections. Pages ask for "published
- * posts" or "the featured project" and never repeat the draft or sort rules.
+ * projects" or "the featured project" and never repeat the draft or sort rules.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Project = CollectionEntry<'projects'>;
-export type Post = CollectionEntry<'writing'>;
 
-/** Drafts are visible while writing (`astro dev`) and never shipped. */
+/** Drafts are visible in `astro dev` and never shipped. */
 const isPublished = (entry: { data: { draft: boolean } }): boolean =>
   import.meta.env.DEV || !entry.data.draft;
 
@@ -26,18 +25,4 @@ export async function getFeaturedProject(): Promise<Project> {
     );
   }
   return project;
-}
-
-/**
- * Writing is linked (nav, footer, feed discovery) only once a post is published,
- * so an empty section never shows. Drafts count in `astro dev`, so it shows there.
- */
-export async function hasWriting(): Promise<boolean> {
-  return (await getPosts()).length > 0;
-}
-
-/** Published posts, newest first. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('writing', isPublished);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
