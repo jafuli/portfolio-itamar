@@ -53,10 +53,8 @@ tradeoffs:
 ## How it was built
 
 - Solo project, built with Claude Code. Claude Code wrote most of the code; I owned the product, the design and architecture decisions, and the review and merge of every pull request.
-- The loop: tasks with acceptance criteria on a Notion board → Claude Code opened a "teaching PR" (what it does, why this approach, what was rejected, what's worth a closer look, how to test) → I reviewed it and merged it, or sent it back.
 - Decisions were written down as they were made: 17 architecture decision records in the repo, plus a design journal in Notion.
 - CI on every PR: type check, lint, unit tests, a build, and Playwright end-to-end tests with axe accessibility checks. Row-level-security tests run locally against Supabase.
-- One experiment that didn't work: an unattended runner (a scheduled job on my Mac running Claude Code headless) that was meant to pick up tasks on its own. It stalled: its prompts sat un-run for 6+ days in September.
 - 323 commits and 100 merged PRs, Aug 21 – Dec 14, 2026.
 
 ## Approach
@@ -74,7 +72,7 @@ tradeoffs:
 - **Places nest to any depth, but never require it.** Garage › Closet › Toolbox › Red box is a real place. One level is always a complete answer. You pick or create places one level at a time, with autocomplete over full paths. [ADR 0010](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0010-nested-location-capture.md)
 - **Everything belongs to a household, not a user.** Row-level security on every table; the browser reads Postgres directly, scoped to the household.
 - **Every write is one Postgres function.** Stash, move, rename and delete each run in one transaction, with the checks, the household limits and the activity event. Direct inserts and updates are revoked.
-- **The activity feed changed its mind.** The first version derived activity from each item's "last moved" columns ([ADR 0009](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0009-activity-feed-from-item-provenance.md)). It couldn't show deletes, renames or where something came from, so it was replaced by an append-only event log ([ADR 0011](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0011-activity-events.md)).
+- **An activity feed answers "who moved it?"** It shows what changed in the household and who did it, including moves (from where, to where), renames and deletes. It reads from an append-only event log, so history stays even after an item is renamed or deleted. Each event is written in the same transaction as the change itself, so the feed can't miss a change or report one that didn't happen. [ADR 0011](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0011-activity-events.md)
 - **A demo you can actually use.** `/demo` gives each reviewer their own real household, seeded with 12 items, 19 places and three weeks of activity from a made-up partner, and deletes it on sign-out. [ADR 0017](https://github.com/jafuli/stuff-locator/blob/main/docs/adr/0017-anonymous-demo-sessions.md)
 
 ## Results
