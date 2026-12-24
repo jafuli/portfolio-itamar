@@ -183,6 +183,21 @@ pre {
   width: min(var(--column), calc(100vw - 2 * var(--gutter)));
 }
 
+/* A phone-sized clip in prose (an animated GIF that plays once): its own width, never wider than the column. */
+.prose > figure.clip {
+  width: auto;
+}
+
+.clip img {
+  max-width: 100%;
+  height: auto;
+  border: var(--rule);
+}
+
+.clip figcaption {
+  margin-top: var(--space-2);
+}
+
 /* Section: a titled block separated by a thin rule and whitespace. */
 .section {
   margin-top: var(--space-8);

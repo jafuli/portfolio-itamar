@@ -33,6 +33,10 @@ const { Content } = await render(project);
         <section class="section" aria-labelledby="diagram-title">
           <h2 id="diagram-title">How it works</h2>
           <Figure figure={diagram} />
+          {/* The diagram is drawn at full column width; on a phone its text is too small to read in place. */}
+          <p class="label diagram-full">
+            <a href={diagram.src.src}>Open the diagram full size</a>
+          </p>
         </section>
       )
     }
@@ -55,6 +59,10 @@ const { Content } = await render(project);
 </BaseLayout>
 
 <style>
+  .diagram-full {
+    margin-top: var(--space-2);
+  }
+
   header > * + * {
     margin-top: var(--space-3);
   }
